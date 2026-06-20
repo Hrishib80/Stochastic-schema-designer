@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schema Designer — Relational Database Schema Design for Uncertain Data</title>
+    <meta name="description" content="Decompose relational schemas with possibilistic functional dependencies using BCNF and 3NF algorithms.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside id="sidebar">
+        <div class="sidebar-logo">
+            <span class="logo-icon">◈</span>
+            <span class="logo-text">SCHEMA<span class="logo-accent">TOOL</span></span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="input">
+                <span class="nav-icon">⚙</span>
+                <span class="nav-label">Configuration</span>
+            </a>
+            <a href="#" class="nav-item" data-page="results">
+                <span class="nav-icon">◫</span>
+                <span class="nav-label">Results</span>
+            </a>
+            <a href="#" class="nav-item" data-page="steps">
+                <span class="nav-icon">☰</span>
+                <span class="nav-label">Steps</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-help" id="btn-help">
+                <span class="nav-icon">?</span>
+                <span class="nav-label">Help</span>
+            </div>
+        </div>
+    </aside>
+
+  
+    <div id="main-wrapper">
+
+       
+        <header id="topbar">
+            <div class="topbar-left">
+                <h1 id="page-title">Configuration</h1>
+                <p class="topbar-sub">Relational Database Schema Design for Uncertain Data</p>
+            </div>
+            <div class="topbar-right">
+                <div class="topbar-avatar">
+                    <span class="avatar-icon">◉</span>
+                    <div class="avatar-info">
+                        <span class="avatar-name">Schema Designer</span>
+                        <span class="avatar-role">BCNF &amp; 3NF</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+       
+        <div id="content-area">
+
+            <div id="page-input" class="page active">
+
+                <h2 class="content-title">Schema Configuration</h2>
+
+                
+                <div class="toolbar">
+                    <div class="toolbar-search">
+                        <span class="search-icon">⚙</span>
+                        <input type="text" id="input-attributes" placeholder="Schema Attributes (R) — e.g. A, B, C, D, E" autocomplete="off" spellcheck="false">
+                    </div>
+                    <button id="btn-example" class="btn btn-primary" type="button">Load Example</button>
+                </div>
+
+            
+                <div class="toolbar" style="margin-top: 0.75rem;">
+                    <div class="toolbar-search">
+                        <span class="search-icon">⊞</span>
+                        <input type="text" id="input-scale" placeholder="Certainty Scale (S) — e.g. 1, 0.75, 0.5, 0.25" autocomplete="off" spellcheck="false">
+                    </div>
+                </div>
+
+                <div class="stat-cards" id="stat-cards">
+                    <div class="stat-card">
+                        <span class="stat-label">Attributes</span>
+                        <span class="stat-value" id="stat-attrs">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Scale Levels</span>
+                        <span class="stat-value" id="stat-scale">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">PFDs</span>
+                        <span class="stat-value" id="stat-pfds">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Candidate Keys</span>
+                        <span class="stat-value" id="stat-keys">—</span>
+                    </div>
+                </div>
+
+              
+                <div class="table-card">
+                    <div class="table-header-bar">
+                        <h3 class="table-title">Possibilistic Functional Dependencies</h3>
+                        <button id="btn-add-pfd" class="btn btn-primary btn-sm" type="button">+ Add PFD</button>
+                    </div>
+                    <table class="data-table" id="pfd-table">
+                        <thead>
+                            <tr>
+                                <th>LHS</th>
+                                <th></th>
+                                <th>RHS</th>
+                                <th>Certainty Degree (α)</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pfd-tbody">
+                        </tbody>
+                    </table>
+                </div>
+
+             
+                <div class="decompose-bar">
+                    <button id="btn-bcnf" class="btn btn-outline" type="button">Decompose (BCNF)</button>
+                    <button id="btn-3nf" class="btn btn-outline" type="button">Decompose (3NF)</button>
+                    <button id="btn-both" class="btn btn-primary" type="button">Decompose Both</button>
+                </div>
+
+               
+                <div id="error-msg" class="error-msg hidden"></div>
+
+            
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Computing decomposition…</p>
+                </div>
+            </div>
+
+           
+            <div id="page-results" class="page">
+
+                <h2 class="content-title">Decomposition Results</h2>
+
+             
+                <div id="no-results" class="empty-state">
+                    <span class="empty-icon">◫</span>
+                    <p>No results yet. Go to <strong>Configuration</strong> and run a decomposition.</p>
+                </div>
+
+                
+                <div id="results-content" class="hidden">
+
+               
+                    <div class="table-card" style="margin-bottom: 1.25rem;">
+                        <div class="table-header-bar">
+                            <h3 class="table-title">Candidate Keys</h3>
+                        </div>
+                        <div class="keys-list" id="candidate-keys-content"></div>
+                    </div>
+
+                   
+                    <div id="result-tabs" class="result-tabs"></div>
+
+                 
+                    <div id="tab-bcnf" class="tab-pane hidden"></div>
+
+                  
+                    <div id="tab-3nf" class="tab-pane hidden"></div>
+                </div>
+            </div>
+
+            <div id="page-steps" class="page">
+                <h2 class="content-title">Decomposition Steps</h2>
+
+                <div id="no-steps" class="empty-state">
+                    <span class="empty-icon">☰</span>
+                    <p>No steps to display. Run a decomposition first.</p>
+                </div>
+
+                <div id="steps-content" class="hidden">
+                    <div id="steps-bcnf-section" class="hidden">
+                        <h3 class="steps-section-title">BCNF Decomposition Steps</h3>
+                        <div class="steps-timeline" id="steps-bcnf-list"></div>
+                    </div>
+                    <div id="steps-3nf-section" class="hidden" style="margin-top:2rem;">
+                        <h3 class="steps-section-title">3NF Synthesis Steps</h3>
+                        <div class="steps-timeline" id="steps-3nf-list"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    
+    <div id="help-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>How to Use</h3>
+                <button class="modal-close" id="modal-close">✕</button>
+            </div>
+            <div class="modal-body">
+                <ol>
+                    <li><strong>Schema Attributes (R):</strong> Enter comma-separated attribute names (e.g. <code>A, B, C, D, E</code>).</li>
+                    <li><strong>Certainty Scale (S):</strong> Enter comma-separated certainty degrees in descending order (e.g. <code>1, 0.75, 0.5, 0.25</code>).</li>
+                    <li><strong>Add PFDs:</strong> Click "Add PFD" and enter the left-hand side, right-hand side, and select a certainty degree.</li>
+                    <li><strong>Decompose:</strong> Click BCNF, 3NF, or Both to run the decomposition algorithms.</li>
+                    <li><strong>Results:</strong> View the decomposed relations, their PFDs, and properties (lossless / dependency-preserving).</li>
+                    <li><strong>Steps:</strong> See a detailed step-by-step trace of the algorithm.</li>
+                </ol>
+                <p style="margin-top:1rem;color:#64748b;font-size:0.85rem;">Each PFD is a functional dependency <code>X → Y</code> with an associated certainty degree α from the scale S.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

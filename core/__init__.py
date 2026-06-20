@@ -1,0 +1,1 @@
+# Core module for Possibilistic Functional Dependency schema design.
